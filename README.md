@@ -83,4 +83,3 @@ from `GET /v1/models`.
 - [Experiment summary](docs/writeup.md) explains what improved throughput and what failed. The [research log](docs/findings.md) has the individual runs.
 - [Benchmarks](docs/benchmark.md) and [reference policy](docs/scoping.md) explain how results qualify. After [setup](docs/serving.md#development), run `make evidence-check` on CPU.
 - [Serving evaluation](docs/serving-eval.md) measures the HTTP server. The [KV visualizer](visualizer/README.md) replays cache events.
-- [Fixture format](docs/fixture-format.md) describes the golden files for correctness tests.
