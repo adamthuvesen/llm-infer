@@ -1,5 +1,7 @@
 # llm-infer
 
+![License](https://img.shields.io/github/license/adamthuvesen/llm-infer) ![Python](https://img.shields.io/badge/python-3.13-blue)
+
 An LLM inference engine built from scratch to measure how individual serving techniques
 affect throughput on a 214M-parameter model.
 
