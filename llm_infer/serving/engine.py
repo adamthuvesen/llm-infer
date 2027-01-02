@@ -296,11 +296,15 @@ class InferenceEngine:
         finally:
             self._tracer.end_step()
 
+    def has_work(self) -> bool:
+        """An abort can finish the last survivor, leaving only its result to deliver."""
+        return self._stashed_flush is not None or self.scheduler.has_work()
+
     def run(self) -> dict[str, list[int]]:
         """Step until the queue and running set drain; return each request's generated ids."""
         finished_outputs: dict[str, list[int]] = {}
         with self._record_time("total_wall"):
-            while self.scheduler.has_work():
+            while self.has_work():
                 result = self.step()
                 finished_outputs.update(result.finished_outputs)
         return finished_outputs

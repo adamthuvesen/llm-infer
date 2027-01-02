@@ -242,3 +242,20 @@ def test_abort_flush_lands_in_next_step_result(runtime, decode_steps: int) -> No
     reference = greedy_decode(runtime.model, [1, 4, 7], max_new_tokens=14, eos_token_ids=set())
     assert keep.generated == reference
     assert delivered == reference
+
+
+def test_run_returns_last_finisher_flushed_by_abort(runtime) -> None:
+    """No waiter or later submission should be needed to deliver the final window."""
+    engine = _engine(runtime, window=2)
+    keep = Request("keep", [1, 4, 7], 3, frozenset())
+    engine.add_request(keep)
+    engine.add_request(Request("drop", [2, 5], 14, frozenset()))
+    engine.step()  # one prefill token each
+    engine.step()  # keep's final two tokens are staged but not recorded
+    assert engine.abort("drop")
+    assert not engine.scheduler.has_work()
+    assert engine.cache.allocator.num_used == 0
+
+    expected = greedy_decode(runtime.model, keep.prompt_ids, max_new_tokens=3, eos_token_ids=set())
+    assert engine.run() == {"keep": expected}
+    assert engine.run() == {}

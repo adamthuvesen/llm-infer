@@ -244,7 +244,7 @@ class AsyncInferenceEngine:
             while not self._shutdown.is_set():
                 self._drain_submissions()
                 self._apply_aborts()
-                if not self._engine.scheduler.has_work():
+                if not self._engine.has_work():
                     # Nothing to do: block until a submission or abort wakes us, idle-quiet.
                     self._wake.wait(timeout=self._idle_sleep_s)
                     self._wake.clear()
